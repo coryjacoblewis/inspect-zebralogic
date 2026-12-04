@@ -1,0 +1,111 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "inspect-zebralogic"
+version = "0.1.0"
+description = "Inspect AI implementation of ZebraLogic (Grid Mode): evaluating logical reasoning scaling limits across constraint-satisfaction logic grid puzzles."
+readme = "README.md"
+license = "MIT"
+authors = [{ name = "Cory Lewis" }]
+requires-python = ">=3.12"
+dependencies = [
+    "inspect_ai>=0.3.262",
+    "inspect-evals-utils[huggingface]==0.3.0",
+]
+
+[project.urls]
+Repository = "https://github.com/coryjacoblewis/inspect-zebralogic"
+Issues = "https://github.com/coryjacoblewis/inspect-zebralogic/issues"
+
+[project.entry-points.inspect_ai]
+zebralogic = "zebralogic"
+
+[dependency-groups]
+dev = [
+    "basedpyright>=1.40",
+    "google-genai>=1.0",
+    "inspect-evals-lint==0.13.0",
+    "pytest>=8.4",
+    "pytest-asyncio",
+    "pytest-dotenv",
+    "pytest-inspect-evals[huggingface]==0.4.0",
+    "pytest-mock",
+    "ruff==0.17.4",
+]
+
+[tool.setuptools.packages.find]
+where = ["src"]
+include = ["zebralogic*"]
+
+[tool.setuptools.package-data]
+"*" = ["eval.yaml"]
+
+[tool.inspect-evals-lint]
+preset = "single-eval"
+
+[tool.uv]
+required-environments = [
+    "sys_platform == 'darwin' and platform_machine == 'arm64'",
+    "sys_platform == 'linux' and platform_machine == 'x86_64'",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]
+addopts = "-rA --durations=10 --color=yes"
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "function"
+log_level = "WARNING"
+env_files = [".env"]
+inspect_evals_dataset_download = true
+
+[tool.basedpyright]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+reportMissingTypeStubs = false
+exclude = [".venv", "build"]
+
+[tool.ruff]
+line-length = 100
+src = ["src"]
+target-version = "py312"
+extend-exclude = ["*.md"]
+
+[tool.ruff.lint]
+preview = true
+extend-select = ["unspecified-encoding"]
+select = [
+    "E",     # pycodestyle errors
+    "W",     # pycodestyle warnings
+    "F",     # pyflakes
+    "I",     # isort
+    "UP",    # pyupgrade
+    "B",     # flake8-bugbear
+    "SIM",   # flake8-simplify
+    "D",     # pydocstyle
+    "C4",    # flake8-comprehensions
+    "PT",    # flake8-pytest-style
+    "PIE",   # flake8-pie
+    "DTZ",   # flake8-datetimez
+    "ISC",   # implicit-str-concat
+    "ASYNC", # flake8-async
+    "N",     # pep8-naming
+    "FURB",  # refurb
+    "RUF",   # ruff-specific rules
+    "PLE",   # pylint errors
+    "PLW",   # pylint warnings
+]
+ignore = [
+    "line-too-long",
+    "D10",
+    "missing-terminal-punctuation",
+    "single-line-implicit-string-concatenation",
+]
+
+[tool.ruff.lint.pydocstyle]
+convention = "google"
+
+[tool.ruff.lint.per-file-ignores]
+"**/tests/**" = ["D", "magic-value-comparison"]

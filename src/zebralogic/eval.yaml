@@ -1,0 +1,12 @@
+title: "ZebraLogic"
+description: |
+  Evaluates logical reasoning scaling limits of language models across 1,000
+  constraint-satisfaction logic grid puzzles (sizes 2x2 through 6x6) from
+  ZebraLogic (Lin et al., 2025).
+group: Reasoning
+contributors:
+  - coryjacoblewis
+version: "1-A"
+tasks:
+  - name: zebralogic
+    dataset_samples: 1000
