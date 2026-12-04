@@ -1,20 +1,32 @@
 # ZebraLogic (Inspect AI)
 
-An [Inspect AI](https://inspect.aisi.org.uk/) implementation of **ZebraLogic (Grid Mode)** from *ZebraLogic: On the Scaling Limits of LLMs for Logical Reasoning* (Lin et al., 2025, [arXiv:2502.01100v2](https://arxiv.org/abs/2502.01100v2)).
+[![CI](https://github.com/coryjacoblewis/inspect-zebralogic/actions/workflows/ci.yml/badge.svg)](https://github.com/coryjacoblewis/inspect-zebralogic/actions/workflows/ci.yml)
+[![Eval Checks](https://github.com/coryjacoblewis/inspect-zebralogic/actions/workflows/eval-checks.yml/badge.svg)](https://github.com/coryjacoblewis/inspect-zebralogic/actions/workflows/eval-checks.yml)
+[![Python 3.12+](https://img.shields.io/badge/python-3.12%2B-blue.svg)](pyproject.toml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+
+An [Inspect AI](https://inspect.aisi.org.uk/) implementation of **ZebraLogic (Grid Mode)** from *ZebraLogic: On the Scaling Limits of LLMs for Logical Reasoning* (Lin et al., ICML 2025, [arXiv:2502.01100v2](https://arxiv.org/abs/2502.01100v2)).
 
 ZebraLogic evaluates deductive constraint-satisfaction reasoning across 1,000 logic grid puzzles spanning 25 grid sizes (`2x2` through `6x6`, 40 puzzles each), exposing how language model accuracy scales with combinatorial search space complexity.
 
 Contributed by [@coryjacoblewis](https://github.com/coryjacoblewis).
 
+![ZebraLogic scaling across 2x2 through 6x6 grid sizes: gemini-3.5-flash-lite accuracy cliff vs. gemini-4-hydrogen accuracy and mean reasoning token scaling](assets/scaling_heatmaps.svg)
+
+*Full 1,000-puzzle evaluation comparing non-reasoning `gemini-3.5-flash-lite` (55.0% accuracy) against reasoning `gemini-4-hydrogen` (99.7% accuracy, ~48× test-time compute scaling). See [Evaluation Report](#evaluation-report) for summary metrics, exact tables, and error analysis.*
+
 ## Usage
 
-Install dependencies with [uv](https://docs.astral.sh/uv/):
+Clone the repository and install dependencies with [uv](https://docs.astral.sh/uv/):
 
 ```bash
+git clone https://github.com/coryjacoblewis/inspect-zebralogic.git
+cd inspect-zebralogic
 uv sync
+cp .env.example .env
 ```
 
-Configure credentials for any Inspect-supported model provider (see `.env.example`), then run the evaluation:
+Configure credentials in `.env` for any Inspect-supported model provider (`uv sync` includes `google-genai` for Google Developer API `google/...` and Vertex AI `google/vertex/...`; other providers such as OpenAI or Anthropic require their respective SDKs), then run the evaluation:
 
 ```bash
 uv run inspect eval zebralogic --model google/gemini-4-hydrogen
@@ -74,7 +86,11 @@ uv run inspect eval zebralogic --model google/gemini-4-hydrogen --temperature 0.
 * **Why `WildEval/ZebraLogic`:** The public `allenai/ZebraLogicBench` mirror masks ground-truth answers with `"___"` placeholders, whereas the authors' public `WildEval/ZebraLogic` release contains all 1,000 unmasked solutions without gating.
 * **Composition:** 1,000 puzzles across 25 grid dimensions (`2*2` through `6*6`, 40 puzzles per dimension), totaling 16,000 individual grid cells:
   * **Difficulty tiers:** Easy (`2*2`–`2*6`, `3*2`, `3*3`: 280 puzzles) and Hard (all remaining 18 sizes: 720 puzzles).
-  * **Complexity buckets:** Small (320), Medium (280), Large (200), XL (200).
+  * **Complexity buckets:**
+    * Small (`2*2`–`2*6`, `3*2`, `3*3`, `4*2`: 320 puzzles)
+    * Medium (`3*4`–`3*6`, `4*3`, `4*4`, `5*2`, `6*2`: 280 puzzles)
+    * Large (`4*5`, `4*6`, `5*3`, `5*4`, `6*3`: 200 puzzles)
+    * XL (`5*5`, `5*6`, `6*4`, `6*5`, `6*6`: 200 puzzles)
 * **Sample mapping:** Each record uses its original `id` (`lgp-test-{N}x{M}-{k}`), renders the official ZeroEval one-shot `ZEBRA_GRID` prompt with a puzzle-specific JSON schema template, stores the canonical JSON solution table in `target`, and attaches grid dimensions and tier tags in `metadata`.
 
 ## Scoring
@@ -82,7 +98,7 @@ uv run inspect eval zebralogic --model google/gemini-4-hydrogen --temperature 0.
 Grading is 100% deterministic with no LLM judge:
 
 1. **JSON extraction:** Extracts the last complete JSON object containing a dictionary `"solution"` field, tolerating outer or embedded Markdown code fences, braces inside `"reasoning"` strings, stray quotes in surrounding prose, and raw newlines inside string fields.
-2. **Cell normalization:** Compares each expected `(house, feature)` cell case-insensitively after stripping whitespace, unwrapping single-element lists as in ZeroEval.
+2. **Cell normalization:** Compares each expected `(house, feature)` cell case-insensitively after stripping whitespace, unwrapping the first element of non-empty lists (matching ZeroEval).
 3. **Reported metrics:**
    * **`puzzle_accuracy`:** Exact-match puzzle solve rate (`mean`, `stderr`), plus grouped accuracy by `difficulty` (`easy` / `hard`) and `size_bucket` (`small` / `medium` / `large` / `xl`).
    * **`micro_cell_accuracy`:** Official paper `Cell Acc` (`sum(correct_cells) / sum(total_cells)` across all puzzles, weighted by grid cell count and safe across epoch reducers).
@@ -120,6 +136,11 @@ Full-dataset runs across all 1,000 puzzles (16,000 cells, `epochs=1`, `--max-con
 
 ### Scaling Across Grid Sizes (`2x2` → `6x6`, 40 Puzzles per Cell)
 
+See the [scaling heatmap figure](#zebralogic-inspect-ai) above for a side-by-side visualization across all 25 grid dimensions, or expand below for the exact per-grid numbers:
+
+<details>
+<summary>Exact per-grid tables (25 grid sizes)</summary>
+
 **`gemini-3.5-flash-lite` (non-reasoning; Puzzle Accuracy %):**
 
 | Houses \ Features | M=2 | M=3 | M=4 | M=5 | M=6 |
@@ -139,6 +160,8 @@ Full-dataset runs across all 1,000 puzzles (16,000 cells, `epochs=1`, `--max-con
 | **N=4** | 100.0% *(608)* | 100.0% *(937)* | 100.0% *(1,391)* | 100.0% *(1,955)* | 100.0% *(2,332)* |
 | **N=5** | 100.0% *(928)* | 100.0% *(1,472)* | 100.0% *(2,214)* | 100.0% *(3,438)* | 95.0% *(4,462)* |
 | **N=6** | 100.0% *(1,347)* | 100.0% *(2,315)* | 100.0% *(3,542)* | 100.0% *(4,456)* | 97.5% *(7,679)* |
+
+</details>
 
 ### Key Empirical Findings
 
@@ -161,3 +184,24 @@ To skip live Hugging Face download tests during fast local iteration:
 ```bash
 RUN_DATASET_DOWNLOAD_TESTS=0 uv run pytest
 ```
+
+## Citation
+
+If you use ZebraLogic in your work, please cite the original paper:
+
+```bibtex
+@inproceedings{lin2025zebralogic,
+  title     = {ZebraLogic: On the Scaling Limits of LLMs for Logical Reasoning},
+  author    = {Lin, Bill Yuchen and Le Bras, Ronan and Richardson, Kyle and Sabharwal, Ashish and Poovendran, Radha and Clark, Peter and Choi, Yejin},
+  booktitle = {Proceedings of the 42nd International Conference on Machine Learning (ICML)},
+  year      = {2025},
+  series    = {Proceedings of Machine Learning Research},
+  volume    = {267},
+  pages     = {37889--37905},
+  url       = {https://proceedings.mlr.press/v267/lin25i.html}
+}
+```
+
+## License
+
+Released under the [MIT License](LICENSE).

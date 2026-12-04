@@ -1,0 +1,239 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 496" width="1140" height="496" role="img" aria-labelledby="chart-title chart-desc">
+  <title id="chart-title">ZebraLogic Scaling Across Grid Complexity (2x2 to 6x6)</title>
+  <desc id="chart-desc">Three 5x5 heatmaps across ZebraLogic grid sizes 2x2 through 6x6 (40 puzzles per cell, 1,000 total): gemini-3.5-flash-lite puzzle accuracy drops from 97.5% to 0.0%, gemini-4-hydrogen maintains 99.7% overall accuracy (100% on 23 of 25 grid sizes), and gemini-4-hydrogen scales mean reasoning tokens 48x from 159 to 7,679.</desc>
+  <defs>
+    <linearGradient id="acc-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#b5382a"/>
+      <stop offset="22%" stop-color="#d95f36"/>
+      <stop offset="45%" stop-color="#f0b454"/>
+      <stop offset="60%" stop-color="#ead98b"/>
+      <stop offset="76%" stop-color="#5eb39f"/>
+      <stop offset="100%" stop-color="#0f6d66"/>
+    </linearGradient>
+    <linearGradient id="tok-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#eef2ff"/>
+      <stop offset="26%" stop-color="#c7d2fe"/>
+      <stop offset="48%" stop-color="#727ef0"/>
+      <stop offset="74%" stop-color="#4b42de"/>
+      <stop offset="100%" stop-color="#2e1065"/>
+    </linearGradient>
+  </defs>
+  <rect x="0.5" y="0.5" width="1139" height="495" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1"/>
+  <g font-family='-apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif'>
+    <text x="570.0" y="36" text-anchor="middle" font-size="18" font-weight="700" fill="#0f172a">ZebraLogic Scaling Limits: Complexity Cliff vs. Test-Time Compute</text>
+    <text x="570.0" y="57" text-anchor="middle" font-size="12" fill="#475569">Full 1,000-puzzle Grid Mode evaluation (40 puzzles/cell · 16,000 cells) · Dashed boundary separates Easy (top-left, 280) and Hard (bottom-right, 720)</text>
+    <text x="227.0" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">gemini-3.5-flash-lite — Puzzle Accuracy</text>
+    <text x="227.0" y="112" text-anchor="middle" font-size="11" fill="#64748b">Non-reasoning · 55.0% overall (Easy 91.4% · Hard 40.8%)</text>
+    <text x="111.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=2</text>
+    <text x="169.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=3</text>
+    <text x="227.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=4</text>
+    <text x="285.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=5</text>
+    <text x="343.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=6</text>
+    <text x="74" y="174.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=2</text>
+    <text x="74" y="222.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=3</text>
+    <text x="74" y="270.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=4</text>
+    <text x="74" y="318.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=5</text>
+    <text x="74" y="366.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=6</text>
+    <text x="26" y="266.0" text-anchor="middle" transform="rotate(-90 26 266.0)" font-size="11.5" font-weight="600" fill="#475569">Houses (N)</text>
+    <rect x="84" y="148" width="54" height="44" rx="5" fill="#17746c"/>
+    <text x="111.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">97.5%</text>
+    <rect x="142" y="148" width="54" height="44" rx="5" fill="#1f7c72"/>
+    <text x="169.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">95.0%</text>
+    <rect x="200" y="148" width="54" height="44" rx="5" fill="#1f7c72"/>
+    <text x="227.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">95.0%</text>
+    <rect x="258" y="148" width="54" height="44" rx="5" fill="#288378"/>
+    <text x="285.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">92.5%</text>
+    <rect x="316" y="148" width="54" height="44" rx="5" fill="#389184"/>
+    <text x="343.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">87.5%</text>
+    <rect x="84" y="196" width="54" height="44" rx="5" fill="#308a7e"/>
+    <text x="111.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">90.0%</text>
+    <rect x="142" y="196" width="54" height="44" rx="5" fill="#49a090"/>
+    <text x="169.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">82.5%</text>
+    <rect x="200" y="196" width="54" height="44" rx="5" fill="#308a7e"/>
+    <text x="227.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">90.0%</text>
+    <rect x="258" y="196" width="54" height="44" rx="5" fill="#93c198"/>
+    <text x="285.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">70.0%</text>
+    <rect x="316" y="196" width="54" height="44" rx="5" fill="#ead98b"/>
+    <text x="343.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">60.0%</text>
+    <rect x="84" y="244" width="54" height="44" rx="5" fill="#93c198"/>
+    <text x="111.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">70.0%</text>
+    <rect x="142" y="244" width="54" height="44" rx="5" fill="#93c198"/>
+    <text x="169.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">70.0%</text>
+    <rect x="200" y="244" width="54" height="44" rx="5" fill="#ebd382"/>
+    <text x="227.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">57.5%</text>
+    <rect x="258" y="244" width="54" height="44" rx="5" fill="#e48644"/>
+    <text x="285.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">32.5%</text>
+    <rect x="316" y="244" width="54" height="44" rx="5" fill="#d65b35"/>
+    <text x="343.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">20.0%</text>
+    <rect x="84" y="292" width="54" height="44" rx="5" fill="#51a796"/>
+    <text x="111.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">80.0%</text>
+    <rect x="142" y="292" width="54" height="44" rx="5" fill="#e8984a"/>
+    <text x="169.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">37.5%</text>
+    <rect x="200" y="292" width="54" height="44" rx="5" fill="#d25734"/>
+    <text x="227.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">17.5%</text>
+    <rect x="258" y="292" width="54" height="44" rx="5" fill="#c94e31"/>
+    <text x="285.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">12.5%</text>
+    <rect x="316" y="292" width="54" height="44" rx="5" fill="#c54a2f"/>
+    <text x="343.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">10.0%</text>
+    <rect x="84" y="340" width="54" height="44" rx="5" fill="#93c198"/>
+    <text x="111.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">70.0%</text>
+    <rect x="142" y="340" width="54" height="44" rx="5" fill="#da6137"/>
+    <text x="169.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">22.5%</text>
+    <rect x="200" y="340" width="54" height="44" rx="5" fill="#c94e31"/>
+    <text x="227.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">12.5%</text>
+    <rect x="258" y="340" width="54" height="44" rx="5" fill="#b93c2b"/>
+    <text x="285.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">2.5%</text>
+    <rect x="316" y="340" width="54" height="44" rx="5" fill="#b5382a"/>
+    <text x="343.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">0.0%</text>
+    <polyline points="82.0,242.0 198.0,242.0 198.0,194.0 372.0,194.0" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+    <polyline points="82.0,242.0 198.0,242.0 198.0,194.0 372.0,194.0" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="5,3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="227.0" y="406" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">Features (M)</text>
+    <text x="569.0" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">gemini-4-hydrogen — Puzzle Accuracy</text>
+    <text x="569.0" y="112" text-anchor="middle" font-size="11" fill="#64748b">Reasoning · 99.7% overall (Easy 100% · Hard 99.6%)</text>
+    <text x="453.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=2</text>
+    <text x="511.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=3</text>
+    <text x="569.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=4</text>
+    <text x="627.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=5</text>
+    <text x="685.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=6</text>
+    <text x="416" y="174.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=2</text>
+    <text x="416" y="222.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=3</text>
+    <text x="416" y="270.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=4</text>
+    <text x="416" y="318.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=5</text>
+    <text x="416" y="366.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=6</text>
+    <rect x="426" y="148" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="453.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="484" y="148" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="511.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="542" y="148" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="569.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="600" y="148" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="627.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="658" y="148" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="685.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="426" y="196" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="453.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="484" y="196" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="511.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="542" y="196" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="569.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="600" y="196" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="627.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="658" y="196" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="685.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="426" y="244" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="453.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="484" y="244" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="511.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="542" y="244" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="569.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="600" y="244" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="627.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="658" y="244" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="685.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="426" y="292" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="453.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="484" y="292" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="511.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="542" y="292" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="569.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="600" y="292" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="627.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="658" y="292" width="54" height="44" rx="5" fill="#1f7c72"/>
+    <text x="685.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">95.0%</text>
+    <rect x="426" y="340" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="453.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="484" y="340" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="511.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="542" y="340" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="569.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="600" y="340" width="54" height="44" rx="5" fill="#0f6d66"/>
+    <text x="627.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">100%</text>
+    <rect x="658" y="340" width="54" height="44" rx="5" fill="#17746c"/>
+    <text x="685.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">97.5%</text>
+    <polyline points="424.0,242.0 540.0,242.0 540.0,194.0 714.0,194.0" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+    <polyline points="424.0,242.0 540.0,242.0 540.0,194.0 714.0,194.0" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="5,3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="569.0" y="406" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">Features (M)</text>
+    <line x1="745" y1="84" x2="745" y2="472" stroke="#e2e8f0" stroke-width="1"/>
+    <text x="955.0" y="94" text-anchor="middle" font-size="13.5" font-weight="700" fill="#0f172a">gemini-4-hydrogen — Reasoning Tokens</text>
+    <text x="955.0" y="112" text-anchor="middle" font-size="11" fill="#64748b">Mean reasoning tokens/puzzle · 159 → 7,679 (~48×)</text>
+    <text x="839.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=2</text>
+    <text x="897.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=3</text>
+    <text x="955.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=4</text>
+    <text x="1013.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=5</text>
+    <text x="1071.0" y="138" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">M=6</text>
+    <text x="802" y="174.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=2</text>
+    <text x="802" y="222.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=3</text>
+    <text x="802" y="270.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=4</text>
+    <text x="802" y="318.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=5</text>
+    <text x="802" y="366.0" text-anchor="end" font-size="11" font-weight="600" fill="#475569">N=6</text>
+    <rect x="812" y="148" width="54" height="44" rx="5" fill="#ecf0ff"/>
+    <text x="839.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">159</text>
+    <rect x="870" y="148" width="54" height="44" rx="5" fill="#d9e1fe"/>
+    <text x="897.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">258</text>
+    <rect x="928" y="148" width="54" height="44" rx="5" fill="#cdd7fe"/>
+    <text x="955.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">357</text>
+    <rect x="986" y="148" width="54" height="44" rx="5" fill="#c5d0fe"/>
+    <text x="1013.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">432</text>
+    <rect x="1044" y="148" width="54" height="44" rx="5" fill="#aab6f9"/>
+    <text x="1071.0" y="174.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">566</text>
+    <rect x="812" y="196" width="54" height="44" rx="5" fill="#ccd6fe"/>
+    <text x="839.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">371</text>
+    <rect x="870" y="196" width="54" height="44" rx="5" fill="#a5b1f8"/>
+    <text x="897.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">597</text>
+    <rect x="928" y="196" width="54" height="44" rx="5" fill="#939ff5"/>
+    <text x="955.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">721</text>
+    <rect x="986" y="196" width="54" height="44" rx="5" fill="#7c88f2"/>
+    <text x="1013.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">909</text>
+    <rect x="1044" y="196" width="54" height="44" rx="5" fill="#6f7aef"/>
+    <text x="1071.0" y="222.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">1,086</text>
+    <rect x="812" y="244" width="54" height="44" rx="5" fill="#a3aff8"/>
+    <text x="839.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">608</text>
+    <rect x="870" y="244" width="54" height="44" rx="5" fill="#7985f1"/>
+    <text x="897.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">937</text>
+    <rect x="928" y="244" width="54" height="44" rx="5" fill="#666cea"/>
+    <text x="955.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">1,391</text>
+    <rect x="986" y="244" width="54" height="44" rx="5" fill="#5958e5"/>
+    <text x="1013.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">1,955</text>
+    <rect x="1044" y="244" width="54" height="44" rx="5" fill="#534ee1"/>
+    <text x="1071.0" y="270.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">2,332</text>
+    <rect x="812" y="292" width="54" height="44" rx="5" fill="#7a86f1"/>
+    <text x="839.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#0f172a">928</text>
+    <rect x="870" y="292" width="54" height="44" rx="5" fill="#6468e9"/>
+    <text x="897.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">1,472</text>
+    <rect x="928" y="292" width="54" height="44" rx="5" fill="#5451e2"/>
+    <text x="955.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">2,214</text>
+    <rect x="986" y="292" width="54" height="44" rx="5" fill="#4639c8"/>
+    <text x="1013.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">3,438</text>
+    <rect x="1044" y="292" width="54" height="44" rx="5" fill="#3e2ca9"/>
+    <text x="1071.0" y="318.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">4,462</text>
+    <rect x="812" y="340" width="54" height="44" rx="5" fill="#676deb"/>
+    <text x="839.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">1,347</text>
+    <rect x="870" y="340" width="54" height="44" rx="5" fill="#534ee2"/>
+    <text x="897.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">2,315</text>
+    <rect x="928" y="340" width="54" height="44" rx="5" fill="#4537c4"/>
+    <text x="955.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">3,542</text>
+    <rect x="986" y="340" width="54" height="44" rx="5" fill="#3e2ca9"/>
+    <text x="1013.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">4,456</text>
+    <rect x="1044" y="340" width="54" height="44" rx="5" fill="#2f126a"/>
+    <text x="1071.0" y="366.0" text-anchor="middle" font-size="11.5" font-weight="600" fill="#ffffff">7,679</text>
+    <polyline points="810.0,242.0 926.0,242.0 926.0,194.0 1100.0,194.0" fill="none" stroke="#ffffff" stroke-width="3.6" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+    <polyline points="810.0,242.0 926.0,242.0 926.0,194.0 1100.0,194.0" fill="none" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="5,3.5" stroke-linejoin="round" stroke-linecap="round"/>
+    <text x="955.0" y="406" text-anchor="middle" font-size="11.5" font-weight="600" fill="#475569">Features (M)</text>
+    <rect x="248.0" y="440" width="300" height="10" rx="5" fill="url(#acc-grad)" stroke="#cbd5e1" stroke-width="0.6"/>
+    <text x="398.0" y="434" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Puzzle Accuracy (%)</text>
+    <text x="248.0" y="464" text-anchor="start" font-size="10.5" fill="#64748b">0%</text>
+    <text x="323.0" y="464" text-anchor="middle" font-size="10.5" fill="#64748b">25%</text>
+    <text x="398.0" y="464" text-anchor="middle" font-size="10.5" fill="#64748b">50%</text>
+    <text x="473.0" y="464" text-anchor="middle" font-size="10.5" fill="#64748b">75%</text>
+    <text x="548.0" y="464" text-anchor="end" font-size="10.5" fill="#64748b">100%</text>
+    <rect x="812.0" y="440" width="286" height="10" rx="5" fill="url(#tok-grad)" stroke="#cbd5e1" stroke-width="0.6"/>
+    <text x="955.0" y="434" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Mean Reasoning Tokens (log scale)</text>
+    <text x="812.0" y="464" text-anchor="start" font-size="10.5" fill="#64748b">150</text>
+    <text x="882.5" y="464" text-anchor="middle" font-size="10.5" fill="#64748b">400</text>
+    <text x="948.4" y="464" text-anchor="middle" font-size="10.5" fill="#64748b">1k</text>
+    <text x="1027.5" y="464" text-anchor="middle" font-size="10.5" fill="#64748b">3k</text>
+    <text x="1098.0" y="464" text-anchor="end" font-size="10.5" fill="#64748b">8k</text>
+    <line x1="84" y1="445" x2="108" y2="445" stroke="#0f172a" stroke-width="1.6" stroke-dasharray="5,3.5"/>
+    <text x="114" y="448.5" text-anchor="start" font-size="10.5" fill="#64748b">Easy / Hard split</text>
+  </g>
+</svg>
